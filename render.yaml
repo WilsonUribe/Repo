@@ -3,7 +3,7 @@ services:
     name: gestor-tareas-api
     runtime: node
     plan: free
-    region: oregon            # elige la misma región (o cercana) que tu clúster de Atlas
+    region: virginia            # elige la misma región (o cercana) que tu clúster de Atlas
     rootDir: api
     buildCommand: npm ci
     startCommand: npm start   # la app lee $PORT (Render lo inyecta) y escucha en 0.0.0.0
