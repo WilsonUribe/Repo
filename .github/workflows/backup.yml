@@ -1,0 +1,21 @@
+# Respaldo con mongodump. Imprescindible en clústeres gratuitos (M0), que no tienen respaldo nativo.
+# El repositorio DEBE ser privado: el artefacto contiene datos.
+name: Respaldo MongoDB
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Volcado comprimido
+        env:
+          MONGODB_URI_BACKUP: ${{ secrets.MONGODB_URI_BACKUP }}
+        run: docker run --rm -v "$PWD:/out" mongo:7 mongodump --uri="$MONGODB_URI_BACKUP" --gzip --archive=/out/backup.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-mongodb
+          path: backup.gz
+          retention-days: 14

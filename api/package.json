@@ -1,0 +1,28 @@
+{
+  "name": "gestor-tareas-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "local": "node --env-file=.env server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "perf": "node perf/load-test.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "gestor-tareas-vue": "file:..",
+    "helmet": "^8.0.0",
+    "mongodb": "^6.10.0"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0"
+  }
+}
